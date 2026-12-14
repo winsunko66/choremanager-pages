@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>加入家庭 - 家事管理系統</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: #f3f7f5;
+      color: #1f2937;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .icon { font-size: 52px; margin-bottom: 8px; }
+    h1 { font-size: 22px; margin: 0 0 8px; color: #111827; }
+    p { font-size: 14px; color: #6b7280; margin: 0 0 20px; line-height: 1.5; }
+    .household-badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #047857;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background: #059669;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 14px;
+    }
+    .code-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #4b5563;
+      word-break: break-all;
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🏠</div>
+    <h1>邀請你加入家庭</h1>
+    <div id="householdBadge" class="household-badge" style="display:none;"></div>
+    <p id="desc">正在為你開啟「家事管理系統」App，請在 App 內登入 Google 帳號完成加入。</p>
+
+    <a id="openAppBtn" class="btn btn-primary" href="#">開啟 App 加入家庭</a>
+    <button id="copyBtn" class="btn btn-secondary" type="button">複製備用邀請碼</button>
+
+    <div id="codeBox" class="code-box" style="display:none;"></div>
+    <div id="hint" class="hint">若在 LINE 內開啟無法跳轉，請點右上角「在預設瀏覽器開啟」，或先複製邀請碼再打開 App。</div>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = (params.get('id') || '').trim();
+      var pin = (params.get('pin') || '').trim();
+      var name = (params.get('name') || '').trim();
+
+      var badge = document.getElementById('householdBadge');
+      var openBtn = document.getElementById('openAppBtn');
+      var copyBtn = document.getElementById('copyBtn');
+      var codeBox = document.getElementById('codeBox');
+      var desc = document.getElementById('desc');
+
+      if (!id) {
+        desc.textContent = '邀請連結缺少家庭資訊，請向家庭管理員重新索取連結或掃描 QR Code。';
+        openBtn.style.display = 'none';
+        copyBtn.style.display = 'none';
+        return;
+      }
+
+      if (name) {
+        badge.textContent = '家庭：' + name;
+        badge.style.display = 'inline-block';
+      }
+
+      var deepLinkParams = new URLSearchParams({ id: id, pin: pin });
+      if (name) deepLinkParams.set('name', name);
+      var deepLink = 'choremanager://join?' + deepLinkParams.toString();
+
+      var inviteCode = 'CM:' + id + ':' + pin;
+      codeBox.textContent = inviteCode;
+      codeBox.style.display = 'block';
+
+      openBtn.href = deepLink;
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(inviteCode).then(function () {
+            copyBtn.textContent = '已複製邀請碼！';
+          });
+        } else {
+          var input = document.createElement('input');
+          input.value = inviteCode;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+          copyBtn.textContent = '已複製邀請碼！';
+        }
+      });
+
+      // 嘗試自動喚起 App
+      setTimeout(function () {
+        window.location.href = deepLink;
+      }, 250);
+    })();
+  </script>
+</body>
+</html>

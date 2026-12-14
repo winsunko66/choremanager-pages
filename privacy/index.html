@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隱私權政策 - 家事管理系統</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: #f3f7f5;
+      color: #1f2937;
+      line-height: 1.75;
+    }
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+    .header {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #047857;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 0 0 8px;
+      color: #111827;
+    }
+    .meta {
+      font-size: 13px;
+      color: #6b7280;
+      margin: 0;
+    }
+    h2 {
+      font-size: 18px;
+      color: #065f46;
+      margin: 28px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid #059669;
+    }
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: #374151;
+    }
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+      font-size: 15px;
+      color: #374151;
+    }
+    li { margin-bottom: 6px; }
+    .callout {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #4b5563;
+    }
+    .footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 13px;
+      color: #6b7280;
+    }
+    a { color: #059669; }
+    @media (max-width: 480px) {
+      .container { padding: 24px 18px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">家事管理系統（ChoreManager）</div>
+      <h1>隱私權政策</h1>
+      <p class="meta">最後更新日期：2026 年 12 月 2 日 ｜ 套件識別碼：com.choremanager.app</p>
+    </header>
+
+    <p>
+      歡迎使用「家事管理系統」（以下簡稱「本應用程式」）。我們非常重視您的個人隱私與資料安全，本隱私權政策說明本應用程式如何蒐集、使用、儲存及保護您的資訊。
+    </p>
+
+    <h2>1. 我們蒐集的資料與使用目的</h2>
+    <ul>
+      <li>
+        <strong>帳號與身分資訊：</strong>當您使用 Google 帳號登入時，我們會透過 Google Sign-In 與 Firebase Authentication 取得您的顯示名稱、電子郵件地址、個人頭像網址及唯一識別碼（UID），用於建立帳號、識別家庭成員身分及同步家庭資料。
+      </li>
+      <li>
+        <strong>家庭與家事管理資料：</strong>包含您建立或加入的家庭群組名稱、家事任務內容、完成紀錄、積分、獎勵兌換及購物清單等資料，僅用於提供家庭協作與家事遊戲化功能。
+      </li>
+      <li>
+        <strong>相機與相簿權限（照片影像）：</strong>當您主動使用「拍照回報家事」或「AI 房間雜亂度掃描」功能時，本應用程式會請求存取您的裝置相機或相簿，僅用於處理您當次拍攝或選取的照片，不會在背景存取其他媒體檔案。
+      </li>
+      <li>
+        <strong>裝置本機儲存資訊：</strong>部分偏好設定與離線快取資料會儲存於裝置本機（AsyncStorage）；AI 服務金鑰等敏感資訊則以加密方式儲存於裝置安全儲存區（Expo SecureStore）。
+      </li>
+    </ul>
+
+    <h2>2. 第三方服務與資料分享</h2>
+    <p>我們不會販售或出租您的個人資料。為提供核心功能，本應用程式會與以下第三方服務進行必要之資料傳輸：</p>
+    <ul>
+      <li>
+        <strong>Google Firebase（Authentication / Cloud Firestore / Storage）：</strong>用於身分驗證、家庭資料雲端同步及家事相關資料儲存。請參閱 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a>。
+      </li>
+      <li>
+        <strong>AI 視覺辨識服務（例如 Google Gemini / OpenAI API）：</strong>僅在您主動觸發 AI 房間掃描或 AI 助理功能時，將您選取的房間照片或文字提示傳送至您所設定的 AI 服務供應商以產生清潔建議清單。
+      </li>
+    </ul>
+
+    <h2>3. 資料安全與保護措施</h2>
+    <p>
+      本應用程式所有網路傳輸均採用 HTTPS / TLS 加密協定，雲端資料受 Firebase 安全規則（Security Rules）控管，僅限同一家庭群組之授權成員存取；裝置端敏感設定則透過作業系統層級之安全儲存機制保護。
+    </p>
+
+    <h2 id="account-deletion">4. 資料保存與帳號刪除機制</h2>
+    <p>我們僅於提供服務所需期間內保存您的資料。您可以隨時透過以下方式刪除您的資料與帳號：</p>
+    <ul>
+      <li>在應用程式內退出家庭群組或移除相關家事紀錄。</li>
+      <li>
+        若您希望完全刪除帳號及所有相關雲端資料（包含 UID、Email、個人設定與家庭紀錄），請來信至下方聯絡信箱，並註明您登入使用的 Google Email，我們將於收到請求後 7 個工作天內完成刪除並回覆確認。
+      </li>
+    </ul>
+    <div class="callout">
+      <strong>帳號刪除與隱私諮詢聯絡信箱：</strong>
+      <a href="mailto:winsunko@gmail.com">winsunko@gmail.com</a>
+    </div>
+
+    <h2>5. 兒童隱私</h2>
+    <p>
+      本應用程式支援家庭成員共同使用。若家庭中有未滿法定年齡之兒童成員，應由家長或監護人協助建立、管理或監督其帳號與資料使用。若家長發現兒童在未經同意下提供個人資料，請聯繫我們協助移除。
+    </p>
+
+    <h2>6. 隱私權政策之修訂</h2>
+    <p>
+      我們可能會因應功能調整或法規要求不定期更新本隱私權政策。更新後的條款將公布於本頁面並更新上方日期。
+    </p>
+
+    <footer class="footer">
+      © 2026 家事管理系統（ChoreManager）
+    </footer>
+  </main>
+</body>
+</html>
