@@ -99,61 +99,66 @@
     <header class="header">
       <div class="badge">家事管理系統（ChoreManager）</div>
       <h1>隱私權政策</h1>
-      <p class="meta">最後更新日期：2026 年 12 月 2 日 ｜ 套件識別碼：com.choremanager.app</p>
+      <p class="meta">最後更新日期：2026 年 12 月 14 日 ｜ 套件識別碼：com.choremanager.app</p>
     </header>
 
     <p>
-      歡迎使用「家事管理系統」（以下簡稱「本應用程式」）。我們非常重視您的個人隱私與資料安全，本隱私權政策說明本應用程式如何蒐集、使用、儲存及保護您的資訊。
+      歡迎使用「家事管理系統」（以下簡稱「本應用程式」）。我們非常重視您的個人隱私與資料自主權。本應用程式<strong>不架設開發者自有的後端伺服器，也不會蒐集、儲存或持有您的個人資料</strong>；所有家庭與家事資料皆由家庭管理者儲存於其本人擁有的 Google 試算表（Google Sheets）及您的裝置本機中。
     </p>
 
-    <h2>1. 我們蒐集的資料與使用目的</h2>
+    <h2>1. 資料儲存架構與存取權限說明</h2>
     <ul>
       <li>
-        <strong>帳號與身分資訊：</strong>當您使用 Google 帳號登入時，我們會透過 Google Sign-In 與 Firebase Authentication 取得您的顯示名稱、電子郵件地址、個人頭像網址及唯一識別碼（UID），用於建立帳號、識別家庭成員身分及同步家庭資料。
+        <strong>Google 帳號登入與識別資訊：</strong>當您選擇使用 Google 帳號登入時，本應用程式會透過 Google Sign-In 取得您的顯示名稱、電子郵件地址與頭像，僅用於 App 內介面顯示及識別家庭成員身分，不會傳送至開發者伺服器。
       </li>
       <li>
-        <strong>家庭與家事管理資料：</strong>包含您建立或加入的家庭群組名稱、家事任務內容、完成紀錄、積分、獎勵兌換及購物清單等資料，僅用於提供家庭協作與家事遊戲化功能。
+        <strong>Google 試算表（由家庭管理者自行保管）：</strong>本應用程式的家庭成員名單、家事任務、完成紀錄、積分與獎勵等資料，皆直接透過 Google Sheets API 讀寫於<strong>家庭管理者本人 Google 雲端硬碟中的試算表</strong>。開發者無法存取、檢視或備份您的試算表內容。
       </li>
       <li>
-        <strong>相機與相簿權限（照片影像）：</strong>當您主動使用「拍照回報家事」或「AI 房間雜亂度掃描」功能時，本應用程式會請求存取您的裝置相機或相簿，僅用於處理您當次拍攝或選取的照片，不會在背景存取其他媒體檔案。
+        <strong>相機與相簿權限（照片影像）：</strong>當您主動使用「拍照回報家事」或「AI 房間雜亂度掃描」功能時，本應用程式會請求存取裝置相機或相簿，僅用於處理您當次拍攝或選取的照片，不會在背景存取其他媒體檔案。
       </li>
       <li>
-        <strong>裝置本機儲存資訊：</strong>部分偏好設定與離線快取資料會儲存於裝置本機（AsyncStorage）；AI 服務金鑰等敏感資訊則以加密方式儲存於裝置安全儲存區（Expo SecureStore）。
+        <strong>裝置本機儲存資訊：</strong>應用程式設定、離線快取與體驗模式資料僅儲存於您的裝置本機（AsyncStorage）；若您自行設定 AI 服務 API 金鑰，該金鑰會以加密方式儲存於裝置安全儲存區（Expo SecureStore），不會上傳至開發者伺服器。
       </li>
     </ul>
 
-    <h2>2. 第三方服務與資料分享</h2>
-    <p>我們不會販售或出租您的個人資料。為提供核心功能，本應用程式會與以下第三方服務進行必要之資料傳輸：</p>
+    <h2>2. 第三方服務說明</h2>
+    <p>我們不會販售、出租或向第三方分享您的資料。當您使用以下功能時，資料僅在您的裝置與您所授權的服務之間傳輸：</p>
     <ul>
       <li>
-        <strong>Google Firebase（Authentication / Cloud Firestore / Storage）：</strong>用於身分驗證、家庭資料雲端同步及家事相關資料儲存。請參閱 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a>。
+        <strong>Google Sign-In 與 Google Sheets API：</strong>用於身分驗證與讀寫家庭管理者自己的 Google 試算表。相關資料處理受 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a> 規範。
       </li>
       <li>
-        <strong>AI 視覺辨識服務（例如 Google Gemini / OpenAI API）：</strong>僅在您主動觸發 AI 房間掃描或 AI 助理功能時，將您選取的房間照片或文字提示傳送至您所設定的 AI 服務供應商以產生清潔建議清單。
+        <strong>第三方 AI 視覺辨識服務（選用功能）：</strong>僅在您自行填入 API 金鑰並主動觸發 AI 房間掃描或 AI 助理功能時，由您的裝置直接將該次選取的房間照片或文字提示傳送至您所選用的 AI 服務供應商（例如 Google Gemini 或 OpenAI API），以產生清潔建議清單。
       </li>
     </ul>
 
     <h2>3. 資料安全與保護措施</h2>
     <p>
-      本應用程式所有網路傳輸均採用 HTTPS / TLS 加密協定，雲端資料受 Firebase 安全規則（Security Rules）控管，僅限同一家庭群組之授權成員存取；裝置端敏感設定則透過作業系統層級之安全儲存機制保護。
+      本應用程式與 Google API 或第三方 AI API 之間的所有網路連線皆採用 HTTPS / TLS 加密傳輸；裝置端敏感設定（如您自行輸入的 API 金鑰）則透過作業系統層級之安全儲存機制（SecureStore）保護。
     </p>
 
-    <h2 id="account-deletion">4. 資料保存與帳號刪除機制</h2>
-    <p>我們僅於提供服務所需期間內保存您的資料。您可以隨時透過以下方式刪除您的資料與帳號：</p>
+    <h2 id="account-deletion">4. 資料控制權與刪除方式</h2>
+    <p>由於開發者並未在自有伺服器儲存您的資料，您對資料擁有完整的控制權，可隨時透過以下方式刪除：</p>
     <ul>
-      <li>在應用程式內退出家庭群組或移除相關家事紀錄。</li>
       <li>
-        若您希望完全刪除帳號及所有相關雲端資料（包含 UID、Email、個人設定與家庭紀錄），請來信至下方聯絡信箱，並註明您登入使用的 Google Email，我們將於收到請求後 7 個工作天內完成刪除並回覆確認。
+        <strong>刪除本機資料：</strong>在 App 內登出 Google 帳號，或於系統設定中清除本應用程式資料／解除安裝，即可移除所有裝置本機快取與設定。
+      </li>
+      <li>
+        <strong>刪除雲端家庭資料：</strong>家庭管理者可直接於自己的 Google 雲端硬碟中刪除或編輯該份 Google 試算表，所有家庭與家事紀錄即會立即移除。
+      </li>
+      <li>
+        <strong>撤銷 Google 授權：</strong>您隨時可前往 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google 帳戶第三方存取權設定</a> 移除本應用程式的授權。
       </li>
     </ul>
     <div class="callout">
-      <strong>帳號刪除與隱私諮詢聯絡信箱：</strong>
+      <strong>隱私權與資料相關諮詢聯絡信箱：</strong>
       <a href="mailto:winsunko@gmail.com">winsunko@gmail.com</a>
     </div>
 
     <h2>5. 兒童隱私</h2>
     <p>
-      本應用程式支援家庭成員共同使用。若家庭中有未滿法定年齡之兒童成員，應由家長或監護人協助建立、管理或監督其帳號與資料使用。若家長發現兒童在未經同意下提供個人資料，請聯繫我們協助移除。
+      本應用程式支援家庭成員共同使用。若家庭中有未滿法定年齡之兒童成員，應由家長或家庭管理者協助管理其試算表紀錄與使用權限。
     </p>
 
     <h2>6. 隱私權政策之修訂</h2>
